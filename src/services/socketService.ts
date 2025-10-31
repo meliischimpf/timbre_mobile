@@ -1,4 +1,4 @@
-import { io, type Socket } from 'socket.io-client';
+import {io, type Socket} from 'socket.io-client';
 
 // Configuración de la URL del servidor
 // Para desarrollo local (Android Emulator): 'http://10.0.2.2:3000'
@@ -17,7 +17,7 @@ type ServerResponse = {
 
 export const initSocket = (salaId: string): Socket => {
   console.log('Inicializando socket con salaId:', salaId);
-  
+
   // Si ya hay una instancia del socket y está conectada, la retornamos
   if (socketInstance?.connected) {
     console.log('Usando instancia existente del socket');
@@ -31,7 +31,7 @@ export const initSocket = (salaId: string): Socket => {
   }
 
   console.log('Creando nueva instancia del socket');
-  
+
   // Creamos una nueva instancia del socket
   socketInstance = io(SOCKET_URL, {
     path: '/api/socket',
@@ -46,7 +46,7 @@ export const initSocket = (salaId: string): Socket => {
   // Manejador de conexión
   socketInstance.on('connect', () => {
     console.log('Conectado al servidor WebSocket');
-    
+
     // Nos unimos a la sala especificada
     socketInstance?.emit('unirse-sala', salaId, (response: ServerResponse) => {
       console.log('Respuesta del servidor:', response);
@@ -68,7 +68,9 @@ export const initSocket = (salaId: string): Socket => {
 
 export const activarTimbre = (salaId: string): void => {
   if (socketInstance?.connected) {
-    socketInstance.emit('timbre', { destino: salaId });
+    socketInstance.emit('timbre', {
+      destino: salaId,
+    });
   } else {
     console.warn('No se pudo activar el timbre: el socket no está conectado');
   }
